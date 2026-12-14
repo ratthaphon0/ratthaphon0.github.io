@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#141618">
   <title>Ratthaphon Khan | Software Developer</title>
-  <meta name="description" content="Ratthaphon Khan, a software developer and Kasetsart University student. Selected work in backend development, Flutter, and applied AI.">
+  <meta name="description" content="Ratthaphon Khan, a software developer and Kasetsart University student. Explore interactive code sketches and my work with computer vision, backend APIs and Flutter.">
   <link rel="canonical" href="https://ratthaphon0.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ratthaphon0.github.io/">
@@ -17,6 +17,8 @@
   <link rel="preload" href="./assets/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/spectral-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./styles.css">
+  <script src="./tide.js" defer></script>
+  <script src="./chapters.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -27,99 +29,173 @@
         <span class="wordmark-name">Ratthaphon Khan</span>
       </a>
       <nav class="site-nav" aria-label="Main">
+        <a href="#story">Story</a>
         <a href="#projects">Work</a>
         <a href="#about">About</a>
         <a href="#stack">Skills</a>
         <a href="#contact">Contact</a>
       </nav>
-      <a class="header-github external" href="https://github.com/ratthaphon0">GitHub</a>
+      <a class="header-github external" aria-label="GitHub" href="https://github.com/ratthaphon0">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.2.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.3 1.8 1.3 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.4 1.3-3.2-.1-.3-.6-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.7 11.7 0 0 1 6 0C17.3 4.9 18.3 5.2 18.3 5.2c.7 1.7.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.2c0 .4.2.7.8.6A11.7 11.7 0 0 0 12 .6Z"/></svg>
+        GitHub
+      </a>
     </div>
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="container hero" aria-labelledby="page-title">
-      <div class="intro">
-        <h1 id="page-title">Ratthaphon <span>Khan</span></h1>
-        <p class="intro-role">Software developer <span>Backend, mobile &amp; applied AI</span></p>
-        <p class="intro-summary">I’m a Digital Science and Technology student at Kasetsart University. I build APIs, Flutter apps, and prototypes that connect cameras and sensors to software.</p>
-        <div class="actions">
-          <a class="button button-primary down" href="#projects">View Selected Work</a>
-          <a class="button" href="#contact">Get in Touch</a>
+    <section class="hero" aria-labelledby="page-title">
+      <div class="container stage">
+        <h1 id="page-title" translate="no">Ratthaphon <span>Khan</span></h1>
+        <div class="intro">
+          <p class="intro-role">I teach software to see and listen.</p>
+          <p class="intro-summary">I’m a software developer in Thailand. I build <a href="#afd-care">computer vision pipelines</a>, backend APIs and Flutter apps. When I want to draw, I write JavaScript.</p>
+          <div class="actions">
+            <a class="button button-primary down" href="#projects">Explore My Work</a>
+            <a class="button" href="#contact">Get in Touch</a>
+          </div>
         </div>
-      </div>
-
-      <figure class="hero-figure">
-        <a class="hero-feature" href="#matchanu" aria-label="Read about Matchanu and its first-place award">
-          <div class="hero-photo">
-            <img src="./assets/matchanu-team.webp"
-              srcset="./assets/matchanu-team-small.webp 640w, ./assets/matchanu-team.webp 1024w"
-              sizes="(max-width: 720px) calc(100vw - 40px), (max-width: 1280px) 46vw, 540px"
-              width="1024" height="683" alt="The Matchanu team holding the prototype at Kasetsart University"
-              fetchpriority="high">
+        <figure class="seascape" aria-label="Interactive code sketches inspired by three of my projects">
+          <div class="water">
+            <canvas id="tide" width="1080" height="680" aria-hidden="true"></canvas>
           </div>
-          <div class="feature-caption">
-            <div>
-              <span class="feature-title">Matchanu</span>
-              <span class="feature-award">First place <span aria-hidden="true">·</span> KU Innovation Contest 2026</span>
+          <figcaption>
+            <div class="modes" role="group" aria-label="Choose a code sketch" hidden>
+              <button type="button" aria-pressed="true" aria-description="Moonlit waves inspired by Matchanu. Send a ripple across the water." data-scene="water" data-project="Matchanu" data-target="#matchanu" data-action="Send a ripple" data-effect="Ripple">Water</button>
+              <button type="button" aria-pressed="false" aria-description="A walking figure leaves a trail of joint positions. Make it leap." data-scene="motion" data-project="AFD-Care" data-target="#afd-care" data-action="Make the figure leap" data-effect="Leap">Motion</button>
+              <button type="button" aria-pressed="false" aria-description="A silent visualization of vibrating strings. Pluck them to see the harmonics change." data-scene="sound" data-project="Duriya" data-target="#duriya" data-action="Pluck the visual strings" data-effect="Pluck">Sound</button>
             </div>
-            <span class="feature-arrow down" aria-hidden="true"></span>
-          </div>
-        </a>
-        <figcaption>Photo courtesy of the Faculty of Science at Sriracha, Kasetsart University.</figcaption>
-      </figure>
+            <a class="inspiration down" href="#matchanu" aria-live="polite">Matchanu</a>
+            <div class="tide-controls" hidden>
+              <button class="drop" aria-label="Send a ripple" type="button" title="Send a ripple">
+                <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M8 10c0-2.5 4-7 4-7s4 4.5 4 7a4 4 0 1 1-8 0ZM5 14c-6 3-2 7 7 7s13-4 7-7M8 17q4 2 8 0"/></svg>
+                <svg aria-hidden="true" class="icon leap-icon" viewBox="0 0 24 24"><path d="M3 18Q12 -5 21 18m-5-2 5 2 1-6"/></svg>
+                <svg aria-hidden="true" class="icon string-icon" viewBox="0 0 24 24"><path d="M2 12h4l3-8 5 16 3-8h5"/></svg>
+                <span>Ripple</span>
+              </button>
+              <button class="play" type="button" aria-label="Play waves">
+                <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path class="play-icon" d="M7 4v16l12-8Z"/><path class="pause-icon" d="M8 5v14m8-14v14"/></svg>
+              </button>
+            </div>
+            <a class="source" href="./tide.js" aria-label="View code for all three sketches">
+              <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>
+              View code
+            </a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="story" id="story" aria-labelledby="story-title">
+      <div class="container story-inner">
+        <h2 id="story-title">I got to campus.<br><span>My computer didn’t.</span></h2>
+        <div class="story-copy">
+          <p>I was already at Kasetsart University’s Kamphaeng Saen campus when I needed the computer I’d left behind. I was too far away to go back.</p>
+          <p>Then it clicked. <strong>What if I could reach it from here?</strong> I connected remotely and finished the work right there on campus.</p>
+          <p>That’s the part of programming I love. Trying an idea, getting it wrong and changing the approach until something works.</p>
+        </div>
+        <svg class="connection" aria-hidden="true" viewBox="0 0 1200 88" fill="none" stroke="currentColor">
+          <path d="M7 44H1193" stroke-opacity=".32" stroke-dasharray="2 6"/>
+          <path stroke-opacity=".52" d="M12 44 C260 44 222 -21 381 44 S620 99 808 44 S990 -6 1188 44"/>
+          <path stroke-opacity=".52" d="M12 44 C260 44 222 -8 381 44 S620 88 808 44 S990 4 1188 44"/>
+          <path stroke-opacity=".52" d="M12 44 C260 44 222 5 381 44 S620 77 808 44 S990 14 1188 44"/>
+          <path stroke-opacity=".52" d="M12 44 C260 44 222 18 381 44 S620 66 808 44 S990 24 1188 44"/>
+          <path stroke-opacity=".52" d="M12 44 C260 44 222 31 381 44 S620 55 808 44 S990 34 1188 44"/>
+          <path stroke-opacity=".52" d="M12 44 C260 44 222 44 381 44 S620 44 808 44 S990 44 1188 44"/>
+          <path stroke-opacity=".52" d="M12 44 C260 44 222 57 381 44 S620 33 808 44 S990 54 1188 44"/>
+          <path stroke-opacity=".52" d="M12 44 C260 44 222 70 381 44 S620 22 808 44 S990 64 1188 44"/>
+          <path stroke-opacity=".52" d="M12 44 C260 44 222 83 381 44 S620 11 808 44 S990 74 1188 44"/>
+          <path stroke-opacity=".52" d="M12 44 C260 44 222 96 381 44 S620 0 808 44 S990 84 1188 44"/>
+          <path stroke-opacity=".52" d="M12 44 C260 44 222 109 381 44 S620 -11 808 44 S990 94 1188 44"/>
+          <circle cx="7" cy="44" r="5"/><circle cx="1193" cy="44" r="5"/>
+          <circle class="transmission" cx="7" cy="44" r="4" fill="currentColor"/>
+        </svg>
+      </div>
     </section>
 
     <section class="container section" id="projects" aria-labelledby="projects-heading">
       <div class="section-heading">
         <h2 id="projects-heading">Selected Work</h2>
+        <a class="text-link external" href="https://github.com/ratthaphon0?tab=repositories">All repositories</a>
       </div>
 
-      <article class="featured-project" id="matchanu" aria-labelledby="matchanu-title">
-        <header>
-          <h3 id="matchanu-title">Matchanu</h3>
-          <p class="project-type">Smart submarine for aquaculture <span aria-hidden="true">·</span> Infrastructure team member</p>
-        </header>
-        <div class="feature-story">
-          <p>I worked on the infrastructure for a Raspberry Pi prototype that monitors dissolved oxygen, pH, water temperature, and turbidity in fish ponds.</p>
-          <p class="award"><strong>First place</strong> in Science and Technology for undergraduate teams at the 5th Kasetsart University Innovation Contest, Kamphaeng Saen.</p>
-          <a class="text-link external" href="https://sci.src.ku.ac.th/%E0%B8%99%E0%B8%B4%E0%B8%AA%E0%B8%B4%E0%B8%95%E0%B8%84%E0%B8%93%E0%B8%B0%E0%B8%AF-%E0%B9%82%E0%B8%8A%E0%B8%A7%E0%B9%8C%E0%B8%A8%E0%B8%B1%E0%B8%81%E0%B8%A2%E0%B8%A0%E0%B8%B2%E0%B8%9E%E0%B8%99%E0%B8%A7/">University Award Report</a>
+      <div class="chapters">
+        <div class="illustration" hidden>
+          <canvas width="1000" height="740" aria-hidden="true"></canvas>
+          <nav aria-label="Project chapters">
+            <a href="#matchanu"><span>01</span> Water</a>
+            <a href="#afd-care"><span>02</span> Motion</a>
+            <a href="#duriya"><span>03</span> Sound</a>
+          </nav>
         </div>
-      </article>
+        <article class="featured-project" id="matchanu" aria-labelledby="matchanu-title">
+          <div class="feature-text">
+            <h3 id="matchanu-title">Matchanu</h3>
+            <p class="project-type">Smart submarine for aquaculture</p>
+            <p>A pond can look calm even when the fish are running low on oxygen. Our team built a submarine to measure dissolved oxygen, pH, temperature and turbidity. I worked on the infrastructure for the Raspberry Pi prototype.</p>
+            <div class="award">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12v5a6 6 0 0 1-12 0ZM6 5H2q0 7 6 7m10-7h4q0 7-6 7m-4 2v4m-5 3h10l-2-3H9Z"/></svg>
+              <p><strong>First place · KU Innovation Contest 2026</strong>Undergraduate Science and Technology category, 5th Kasetsart University Innovation Contest, Kamphaeng Saen.</p>
+            </div>
+            <a class="text-link external" href="https://sci.src.ku.ac.th/%E0%B8%99%E0%B8%B4%E0%B8%AA%E0%B8%B4%E0%B8%95%E0%B8%84%E0%B8%93%E0%B8%B0%E0%B8%AF-%E0%B9%82%E0%B8%8A%E0%B8%A7%E0%B9%8C%E0%B8%A8%E0%B8%B1%E0%B8%81%E0%B8%A2%E0%B8%A0%E0%B8%B2%E0%B8%9E%E0%B8%99%E0%B8%A7/">University Award Report</a>
+            <details>
+              <summary>Inside the Prototype</summary>
+              <figure class="feature-visual">
+                <img src="./assets/matchanu-prototype.webp" width="563" height="350"
+                  alt="Raspberry Pi board and wiring inside the clear Matchanu housing" loading="lazy" decoding="async">
+                <figcaption>Prototype photo from the Matchanu team presentation.</figcaption>
+              </figure>
+            </details>
+          </div>
+          <figure class="hero-figure">
+            <a class="hero-feature" href="#matchanu" aria-label="Read about Matchanu and its first-place award">
+              <img src="./assets/matchanu-team.webp"
+                srcset="./assets/matchanu-team-small.webp 640w, ./assets/matchanu-team.webp 1024w"
+                sizes="(max-width: 720px) calc(100vw - 40px), (max-width: 1280px) 48vw, 612px"
+                width="1024" height="683" alt="The Matchanu team holding the prototype at Kasetsart University">
+            </a>
+            <figcaption>Photo courtesy of the Faculty of Science at Sriracha, Kasetsart University.</figcaption>
+          </figure>
+        </article>
 
-      <div class="project-gallery">
-        <article class="project" id="afd-care" aria-labelledby="afd-title">
-          <figure class="project-image">
-            <img src="./assets/afd-care-demo.webp" width="1000" height="551" alt="AFD-Care demo interface showing anomaly simulation and the event console" loading="lazy" decoding="async">
-          </figure>
-          <div class="project-copy">
-            <h3 id="afd-title">AFD-Care</h3>
-            <p class="project-type">Fall detection prototype <span aria-hidden="true">·</span> AI, backend &amp; mobile</p>
-            <p>I built the fall detection pipeline and the Flutter app caregivers use to review alerts, check cameras, and see past events.</p>
-            <details>
-              <summary>How the Prototype Works</summary>
-              <div class="detail-copy">
-                <p>The pipeline uses YOLO to estimate poses, a GRU to classify movement over time, and ONNX inference targeting Orange Pi.</p>
-                <p>Laravel and FastAPI services use Redis to process events. The prototype can queue events offline and send alerts through FCM, LINE, and Telegram.</p>
-              </div>
-            </details>
-          </div>
-        </article>
-        <article class="project" id="duriya" aria-labelledby="duriya-title">
-          <figure class="project-image">
-            <img src="./assets/duriya.webp" width="850" height="478" alt="Duriya pitch artwork with a lotus and Thai musical motifs" loading="lazy" decoding="async">
-          </figure>
-          <div class="project-copy">
-            <h3 id="duriya-title">Duriya</h3>
-            <p class="project-type">Thai music practice prototype <span aria-hidden="true">·</span> Project contributor</p>
-            <p>I contributed to a practice app that records WAV audio for experimental feedback on notes and rhythm, with a review step for teachers.</p>
-            <details>
-              <summary>How Practice Submissions Work</summary>
-              <div class="detail-copy">
-                <p>The Flutter app sends recordings privately to a FastAPI and PostgreSQL backend. It can retry failed submissions while the backend assesses audio in the background.</p>
-              </div>
-            </details>
-          </div>
-        </article>
+        <div class="project-gallery">
+          <article class="project" id="afd-care" aria-labelledby="afd-title">
+            <div class="project-copy">
+              <h3 id="afd-title">AFD-Care</h3>
+              <p class="project-type">Fall detection prototype <span aria-hidden="true">·</span> AI, backend &amp; mobile</p>
+              <p>What happens after a camera spots a fall? I built the detection pipeline, connected the backend services and wrote the Flutter app where caregivers can check the alert.</p>
+              <details>
+                <summary>Trace a Fall Alert</summary>
+                <div class="detail-copy">
+                  <ol>
+                    <li><strong>Detect motion.</strong> YOLO estimates body pose from camera frames. A GRU classifies the sequence, with ONNX inference targeting Orange Pi.</li>
+                    <li><strong>Queue the event.</strong> I connected FastAPI and Laravel through Redis and added offline event queuing.</li>
+                    <li><strong>Review the alert.</strong> I integrated FCM, LINE and Telegram. In Flutter, caregivers can check the camera and look up earlier events.</li>
+                  </ol>
+                  <p>The screenshot shows a simulated event. Offline recovery, duplicate handling and production reliability still need independent verification.</p>
+                </div>
+              </details>
+            </div>
+            <figure class="project-image">
+              <img src="./assets/afd-care-demo.webp" width="1000" height="551" alt="AFD-Care demo interface showing anomaly simulation and the event console" loading="lazy" decoding="async">
+            </figure>
+          </article>
+          <article class="project" id="duriya" aria-labelledby="duriya-title">
+            <div class="project-copy">
+              <h3 id="duriya-title">Duriya</h3>
+              <p class="project-type">Thai music practice prototype <span aria-hidden="true">·</span> Project contributor</p>
+              <p>Was the note off, or did it come in late? I helped build a Thai music practice app that pairs a recording with experimental feedback on pitch and rhythm for a teacher to review.</p>
+              <details>
+                <summary>Follow a Recording</summary>
+                <div class="detail-copy">
+                  <p>The Flutter app sends recordings privately to a FastAPI and PostgreSQL backend. It can retry failed submissions while the backend assesses audio in the background.</p>
+                </div>
+              </details>
+            </div>
+            <figure class="project-image">
+              <img src="./assets/duriya.webp" width="850" height="478" alt="Duriya pitch artwork with a lotus and Thai musical motifs" loading="lazy" decoding="async">
+            </figure>
+          </article>
+        </div>
       </div>
 
       <section class="more-work" aria-labelledby="more-work-title">
@@ -128,24 +204,28 @@
           <header><h4>SmartSign</h4><p class="project-type">AI accessibility developer</p></header>
           <div>
             <p>I sequenced motion for a 3D sign language avatar, retargeted GLB assets, and added checks for frozen playback and T-poses.</p>
-            <p class="row-note">NIA Startup Thailand League 2026, national round</p>
+            <p class="row-note">National finalist · Startup Thailand League 2026</p>
+            <a class="text-link external" href="https://sci.src.ku.ac.th/?p=16675">University finalist announcement</a>
           </div>
         </article>
         <article class="project-row">
-          <header><h4>KU Conference 2026</h4><p class="project-type">Backend developer</p></header>
-          <p>I built API integrations and health checks, configured services, and documented the staging setup in GitLab.</p>
+          <header><h4>KuConfer</h4><p class="project-type">Backend developer</p></header>
+          <div>
+            <p>I worked on IWEAYR-20 registration payments and backend APIs, added health checks and documented staging in GitLab. I also configured services and improved frontend performance.</p>
+            <a class="text-link external" href="https://iweayr.sci.src.ku.ac.th/">IWEAYR-20 website · 19–22 Jan 2027</a>
+          </div>
         </article>
         <article class="project-row">
           <header><h4>Smart Canteen</h4><p class="project-type">Full-stack AI developer, KU AI Pioneers</p></header>
           <div>
-            <p>I built a React and FastAPI dashboard to show seat occupancy and trained YOLO on a custom canteen dataset.</p>
+            <p>I worked on a seat-occupancy detection prototype. The public source contains a React frontend, FastAPI backend and YOLOv8 detector.</p>
             <a class="text-link external" href="https://github.com/ratthaphon0/SmartCanteen-proj">Smart Canteen Repository</a>
           </div>
         </article>
         <article class="project-row">
           <header><h4>AsixfShop</h4><p class="project-type">Lead full-stack developer</p></header>
           <div>
-            <p>I built a PHP store with database operations, rate limits, SQL injection safeguards, and an AI chatbot.</p>
+            <p>I built a PHP/MySQL storefront with product search, cart and checkout, using PDO prepared statements and transaction-based stock checks.</p>
             <a class="text-link external" href="https://github.com/ratthaphon0/shopping-website">AsixfShop Repository</a>
           </div>
         </article>
@@ -154,6 +234,7 @@
           <div>
             <p>I built an interactive dashboard for comparing hotel occupancy across Thailand’s 77 provinces from 2019 to 2023.</p>
             <a class="text-link external" href="https://thai-tourism-dashboard.vercel.app/">Open Tourism Dashboard</a>
+            <a class="text-link external" href="https://github.com/ratthaphon0/thai-tourism-dashboard">Source code</a>
           </div>
         </article>
       </section>
@@ -163,7 +244,8 @@
       <div class="container profile-grid">
         <section id="about" aria-labelledby="about-title">
           <h2 id="about-title">About Me</h2>
-          <p>I study at Kasetsart University’s Sriracha Campus in Chonburi. I like projects where I can follow a signal from a sensor or a camera all the way to the app someone uses.</p>
+          <p class="availability">Seeking a backend or software engineering co-op</p>
+          <p>I study Digital Science and Technology at Kasetsart University’s Sriracha Campus in Chonburi. I like following a signal all the way from a sensor to someone’s screen. The sketches above are my way of exploring the same ideas through art.</p>
           <dl class="education">
             <div><dt>Degree</dt><dd>B.Sc. in Digital Science and Technology</dd></div>
             <div><dt>GPA</dt><dd>3.90 / 4.00</dd></div>
@@ -185,14 +267,29 @@
   <footer id="contact" aria-labelledby="contact-title">
     <div class="container footer-inner">
       <div>
-        <h2 id="contact-title">Get in Touch</h2>
-        <p>For software development, cooperative education, or project inquiries.</p>
+        <h2 id="contact-title">Let’s Build Something</h2>
+        <p>I’m looking for a backend or software engineering co-op. I’m also open to project inquiries.</p>
       </div>
       <div class="actions">
         <a class="button button-primary external" href="mailto:ratthaphon.kha@ku.th">Email Me</a>
         <a class="button external" href="https://github.com/ratthaphon0">GitHub Profile</a>
+        <a class="button external" href="https://www.linkedin.com/in/ratthaphon-khan-176577371/">LinkedIn</a>
       </div>
     </div>
+    <div class="container colophon">
+      <span>Ratthaphon Khan</span>
+      <a class="up" href="#hero">Back to top</a>
+    </div>
   </footer>
+  <dialog class="constellation" aria-labelledby="bonus-title" aria-describedby="bonus-note">
+    <form method="dialog"><button type="submit" autofocus>Close</button></form>
+    <h2 id="bonus-title">You read the source.</h2>
+    <p id="bonus-note">I hid my initials in the stars. Try changing the orbit around them.</p>
+    <canvas width="1200" height="800" role="img" aria-label="The letters RK drawn as a constellation inside a pattern of looping orbits"></canvas>
+    <div class="orbit-controls">
+      <button type="button" class="button button-primary redraw">Change orbit</button>
+      <output aria-label="Orbit frequencies"></output>
+    </div>
+  </dialog>
 </body>
 </html>
